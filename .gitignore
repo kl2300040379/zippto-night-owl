@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.zip
+data/*.csv
+data/*.json
+*.duckdb.wal
+report_printable.html
+.DS_Store
