@@ -103,11 +103,11 @@ def make_orders_gmv_chart(df, x_col, title, x_label, height=400):
     fig.update_layout(
         title=dict(text=title, y=0.96, x=0.0, xanchor="left"),
         height=height,
-        legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
-        margin=dict(t=55, b=82, l=45, r=45),
+        legend=dict(orientation="h", yanchor="top", y=-0.34, xanchor="center", x=0.5),
+        margin=dict(t=55, b=102, l=45, r=45),
         barmode="group",
     )
-    fig.update_xaxes(title_text=x_label)
+    fig.update_xaxes(title_text=x_label, automargin=True)
     fig.update_yaxes(title_text="Overall Orders", secondary_y=False, showgrid=True, range=[0, max_ord * 1.28])
     fig.update_yaxes(title_text="Net GMV (₹ Lakhs)", secondary_y=True, showgrid=False, range=[0, max_gmv_l * 1.32])
     return fig
