@@ -7,12 +7,14 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
+from delivery_anim import inject_background_rider, render_delivery_trend_chart
 
 st.set_page_config(
     page_title="Zippto Night Owl — Analytics & Experiment Dashboard",
     page_icon="🦉",
     layout="wide",
 )
+inject_background_rider()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, "zippto.duckdb")
@@ -296,6 +298,11 @@ if page == "Overview":
     city_ov = city_ov.merge(sc_city, on="city", how="left")
     city_ov["cm_per_order"] = (city_ov["var_cm"] - city_ov["store_cost"]) / city_ov["orders"]
 
+    render_delivery_trend_chart(
+        city_ov, "city", "orders", "net_gmv",
+        "🛵 Live Delivery Fleet Trend — Overall Orders & Net GMV by City",
+        height=320,
+    )
     col_l, col_r = st.columns(2)
     with col_l:
         st.plotly_chart(
@@ -388,6 +395,12 @@ elif page == "City":
             np.nan,
         )
 
+        render_delivery_trend_chart(
+            city_df, "city", "orders", "net_gmv",
+            "🛵 Live Delivery Fleet Trend — Overall Orders & Net GMV across Cities",
+            height=320,
+        )
+
         # Interactive clickable chart (selecting a city bar drills into that city!)
         fig_sel = make_orders_gmv_chart(
             city_df, "city", "Overall Orders & Net GMV by City (click a bar to drill down)", "City", height=410
@@ -476,6 +489,17 @@ elif page == "City":
             hb_city["hour_band"] == "Night (00-04)",
             (hb_city["var_cm"] - city_sc_tot) / hb_city["orders"],
             hb_city["var_cm"] / hb_city["orders"],
+        )
+
+        render_delivery_trend_chart(
+            wk_city, "week_label", "orders", "net_gmv",
+            f"🛵 {active_city}: Live Delivery Riders — Weekly Overall Orders & Net GMV",
+            height=315,
+        )
+        render_delivery_trend_chart(
+            hb_city, "hour_band", "orders", "net_gmv",
+            f"🛵 {active_city}: Live Delivery Riders — Hour Band Surge & Drop",
+            height=315,
         )
 
         c_l, c_r = st.columns(2)
@@ -601,6 +625,12 @@ elif page == "Hour Band":
             hb_df["hour_band"] == "Night (00-04)",
             (hb_df["var_cm"] - alloc_sc) / hb_df["orders"],
             hb_df["var_cm"] / hb_df["orders"],
+        )
+
+        render_delivery_trend_chart(
+            hb_df, "hour_band", "orders", "net_gmv",
+            "🛵 Live Delivery Fleet Trend — Surge by Hour Band (More Riders Climbing ↗, 1 Descending ↘)",
+            height=320,
         )
 
         c1, c2 = st.columns(2)
@@ -734,6 +764,12 @@ elif page == "Week":
         if "Night (00-04)" not in sel_bands:
             wk_df["store_cost"] = 0.0
         wk_df["cm_per_order"] = (wk_df["var_cm"] - wk_df["store_cost"]) / wk_df["orders"]
+
+        render_delivery_trend_chart(
+            wk_df, "week_label", "orders", "net_gmv",
+            "🛵 Live Delivery Fleet Trend — Weekly Overall Orders & Net GMV",
+            height=320,
+        )
 
         fig_wk = make_orders_gmv_chart(wk_df, "week_label", "Weekly Overall Orders & Net GMV (click a week to drill)", "Week", height=400)
         ev = st.plotly_chart(fig_wk, use_container_width=True, on_select="rerun", selection_mode="points", key="wk_bar_select")
