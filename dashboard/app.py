@@ -103,10 +103,10 @@ def make_orders_gmv_chart(df, x_col, title, x_label, height=400):
         secondary_y=True,
     )
     fig.update_layout(
-        title=dict(text=title, y=0.96, x=0.0, xanchor="left"),
+        title=dict(text=title, y=0.97, x=0.0, xanchor="left"),
         height=height,
-        legend=dict(orientation="h", yanchor="top", y=-0.34, xanchor="center", x=0.5),
-        margin=dict(t=55, b=102, l=45, r=45),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0),
+        margin=dict(t=86, b=58, l=45, r=45),
         barmode="group",
     )
     fig.update_xaxes(title_text=x_label, automargin=True)

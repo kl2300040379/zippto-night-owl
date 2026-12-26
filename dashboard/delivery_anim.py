@@ -20,91 +20,34 @@ def inject_background_rider():
     rider_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 26" width="58" height="47">{SCOOTER_SVG_INNER.replace('CURRENT', '#2563eb')}</svg>"""
     rider_svg_2 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 26" width="44" height="36">{SCOOTER_SVG_INNER.replace('CURRENT', '#f59e0b')}</svg>"""
 
-    st.markdown(
-        f"""
-        <style>
-        .stApp {{
-            background: linear-gradient(180deg, rgba(248,250,252,1) 0%, rgba(241,245,249,0.96) 100%);
-        }}
-        .block-container {{
-            position: relative;
-            z-index: 2;
-        }}
-        .zippto-bg-lane {{
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 76px;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(226,232,240,0.28) 55%, rgba(203,213,225,0.42) 100%);
-        }}
-        .zippto-bg-road-line {{
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 14px;
-            height: 2px;
-            background: repeating-linear-gradient(
-                90deg,
-                rgba(100,116,139,0.28) 0px,
-                rgba(100,116,139,0.28) 28px,
-                transparent 28px,
-                transparent 56px
-            );
-            animation: zipptoRoadScroll 2.2s linear infinite;
-        }}
-        .zippto-bg-rider-1 {{
-            position: absolute;
-            bottom: 14px;
-            opacity: 0.24;
-            animation: zipptoRideAcross 13s linear infinite, zipptoBounce 0.45s ease-in-out infinite alternate;
-            filter: drop-shadow(0 2px 4px rgba(37,99,235,0.2));
-        }}
-        .zippto-bg-rider-2 {{
-            position: absolute;
-            bottom: 20px;
-            opacity: 0.16;
-            animation: zipptoRideAcross 19s linear -8s infinite, zipptoBounce 0.55s ease-in-out infinite alternate;
-        }}
-        .zippto-bg-speedlines {{
-            position: absolute;
-            top: 14px;
-            left: -18px;
-            width: 16px;
-            height: 2px;
-            background: rgba(37,99,235,0.55);
-            border-radius: 2px;
-            box-shadow: 0 6px 0 rgba(37,99,235,0.35), -4px 12px 0 rgba(37,99,235,0.25);
-        }}
-        @keyframes zipptoRideAcross {{
-            0% {{ transform: translateX(-90px); }}
-            100% {{ transform: translateX(calc(100vw + 90px)); }}
-        }}
-        @keyframes zipptoRoadScroll {{
-            0% {{ transform: translateX(0px); }}
-            100% {{ transform: translateX(-56px); }}
-        }}
-        @keyframes zipptoBounce {{
-            0% {{ margin-bottom: 0px; }}
-            100% {{ margin-bottom: 2px; }}
-        }}
-        </style>
-        <div class="zippto-bg-lane" aria-hidden="true">
-            <div class="zippto-bg-road-line"></div>
-            <div class="zippto-bg-rider-1">
-                <div class="zippto-bg-speedlines"></div>
-                {rider_svg}
-            </div>
-            <div class="zippto-bg-rider-2">
-                {rider_svg_2}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    html = (
+        "<style>"
+        ".stApp{background:linear-gradient(180deg,rgba(248,250,252,1) 0%,rgba(241,245,249,0.96) 100%);}"
+        ".block-container{position:relative;z-index:2;padding-bottom:84px;}"
+        ".zippto-bg-lane{position:fixed;left:0;right:0;bottom:0;height:74px;pointer-events:none;z-index:99;"
+        "overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(226,232,240,0.28) 55%,rgba(203,213,225,0.44) 100%);}"
+        ".zippto-bg-road-line{position:absolute;left:0;right:0;bottom:14px;height:2px;"
+        "background:repeating-linear-gradient(90deg,rgba(100,116,139,0.34) 0px,rgba(100,116,139,0.34) 28px,transparent 28px,transparent 56px);"
+        "animation:zipptoRoadScroll 2.2s linear infinite;}"
+        ".zippto-bg-rider-1{position:absolute;bottom:13px;opacity:0.42;"
+        "animation:zipptoRideAcross 12s linear infinite,zipptoBounce 0.45s ease-in-out infinite alternate;"
+        "filter:drop-shadow(0 2px 4px rgba(37,99,235,0.22));}"
+        ".zippto-bg-rider-2{position:absolute;bottom:20px;opacity:0.26;"
+        "animation:zipptoRideAcross 18s linear -7s infinite,zipptoBounce 0.55s ease-in-out infinite alternate;}"
+        ".zippto-bg-speedlines{position:absolute;top:14px;left:-18px;width:16px;height:2px;"
+        "background:rgba(37,99,235,0.6);border-radius:2px;"
+        "box-shadow:0 6px 0 rgba(37,99,235,0.38),-4px 12px 0 rgba(37,99,235,0.25);}"
+        "@keyframes zipptoRideAcross{0%{transform:translateX(-90px);}100%{transform:translateX(calc(100vw + 90px));}}"
+        "@keyframes zipptoRoadScroll{0%{transform:translateX(0px);}100%{transform:translateX(-56px);}}"
+        "@keyframes zipptoBounce{0%{margin-bottom:0px;}100%{margin-bottom:2px;}}"
+        "</style>"
+        f'<div class="zippto-bg-lane" aria-hidden="true">'
+        f'<div class="zippto-bg-road-line"></div>'
+        f'<div class="zippto-bg-rider-1"><div class="zippto-bg-speedlines"></div>{rider_svg}</div>'
+        f'<div class="zippto-bg-rider-2">{rider_svg_2}</div>'
+        f'</div>'
     )
+    st.markdown(html, unsafe_allow_html=True)
 
 
 def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title: str, height: int = 330):
@@ -118,10 +61,18 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
     if df is None or len(df) < 2:
         return
 
+    short_map = {
+        "Night (00-04)": "Night (00–04)",
+        "Morning (06-12)": "Morning (06–12)",
+        "Afternoon (12-18)": "Afternoon (12–18)",
+        "Evening Peak (18-22)": "Evening (18–22)",
+        "Late Night (22-24)": "Late (22–24)",
+    }
     points = []
     for _, row in df.iterrows():
+        raw_lbl = str(row[x_col])
         points.append({
-            "label": str(row[x_col]),
+            "label": short_map.get(raw_lbl, raw_lbl),
             "orders": float(row[y_col]),
             "gmv_l": float(row[gmv_col]) / 1e5,
         })
@@ -136,10 +87,10 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
         * {{ box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
         body {{ margin: 0; padding: 0; background: transparent; color: #0f172a; }}
         .card {{
-          background: rgba(255, 255, 255, 0.94);
+          background: rgba(255, 255, 255, 0.96);
           border: 1px solid #e2e8f0;
           border-radius: 12px;
-          padding: 12px 14px 10px 14px;
+          padding: 10px 14px 10px 14px;
           box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         }}
         .hdr {{
@@ -148,14 +99,14 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
           align-items: center;
           justify-content: space-between;
           gap: 8px;
-          margin-bottom: 6px;
+          margin-bottom: 4px;
         }}
-        .title {{ font-size: 14px; font-weight: 700; color: #0f172a; }}
+        .title {{ font-size: 13.5px; font-weight: 700; color: #0f172a; }}
         .status {{
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          font-size: 12px;
+          font-size: 11.5px;
           font-weight: 600;
           padding: 3px 10px;
           border-radius: 999px;
@@ -168,14 +119,16 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
         .status.down {{ background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }}
         .legend {{
           display: flex;
-          flex-wrap: wrap;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          white-space: nowrap;
           gap: 14px;
-          font-size: 11px;
+          font-size: 10.5px;
           color: #475569;
-          margin-top: 4px;
+          margin-top: 6px;
           justify-content: center;
         }}
-        .dot {{ display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }}
+        .dot {{ display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }}
         svg {{ width: 100%; height: auto; display: block; overflow: visible; }}
       </style>
     </head>
@@ -185,12 +138,12 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
           <div class="title">{title}</div>
           <div id="liveBadge" class="status">🛵 Riding along trend…</div>
         </div>
-        <svg id="chartSvg" viewBox="0 0 820 228"></svg>
+        <svg id="chartSvg" viewBox="0 0 820 218"></svg>
         <div class="legend">
-          <span><span class="dot" style="background:#16a34a"></span>Increasing segment: <strong>2–3 riders climbing uphill ↗</strong></span>
-          <span><span class="dot" style="background:#dc2626"></span>Decreasing segment: <strong>1 rider descending downhill ↘</strong></span>
-          <span><span class="dot" style="background:#2563eb;opacity:0.25"></span>Overall Orders (bars)</span>
-          <span><span class="dot" style="background:#f59e0b"></span>Net GMV (₹ Lakhs)</span>
+          <span><span class="dot" style="background:#16a34a"></span>Increasing: <strong>2–3 riders ↗</strong></span>
+          <span><span class="dot" style="background:#dc2626"></span>Decreasing: <strong>1 rider ↘</strong></span>
+          <span><span class="dot" style="background:#2563eb;opacity:0.28"></span>Orders (bars)</span>
+          <span><span class="dot" style="background:#f59e0b"></span>Net GMV (₹L)</span>
         </div>
       </div>
 
@@ -219,7 +172,7 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
           return g;
         }}
 
-        const W = 820, H = 228, padL = 56, padR = 54, padT = 32, padB = 42;
+        const W = 820, H = 218, padL = 56, padR = 54, padT = 30, padB = 42;
         const iw = W - padL - padR, ih = H - padT - padB;
         const n = PTS.length;
         const orders = PTS.map(p => p.orders);
@@ -250,8 +203,8 @@ def render_delivery_trend_chart(df, x_col: str, y_col: str, gmv_col: str, title:
             x: cx - bw / 2, y: yy, width: bw, height: bh, rx: 4,
             fill: '#2563eb', opacity: 0.16
           }});
-          const lbl = el('text', {{ x: cx, y: H - 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569', 'font-weight': 500 }});
-          lbl.textContent = p.label.length > 14 ? p.label.slice(0, 13) + '…' : p.label;
+          const lbl = el('text', {{ x: cx, y: H - 18, 'text-anchor': 'middle', 'font-size': 10.8, fill: '#475569', 'font-weight': 500 }});
+          lbl.textContent = p.label.length > 20 ? p.label.slice(0, 19) + '…' : p.label;
           const glbl = el('text', {{ x: cx, y: H - 4, 'text-anchor': 'middle', 'font-size': 9.8, fill: '#b45309' }});
           glbl.textContent = `₹${{p.gmv_l.toFixed(1)}}L`;
         }});
