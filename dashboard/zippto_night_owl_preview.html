@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zippto Night Owl — Midnight Delivery Analytics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A6%89%3C/text%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -172,7 +173,7 @@
     .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheelSpin 0.5s linear infinite; }
   </style>
 </head>
-<body class="antialiased pb-32">
+<body class="antialiased pb-36">
   <!-- Night Sky & Stars -->
   <div class="night-sky" id="starfield" aria-hidden="true"></div>
   <div class="moon" aria-hidden="true"></div>
@@ -390,7 +391,7 @@
             <h2 class="text-sm font-bold text-slate-100">${title}</h2>
             <span id="${containerId}_badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-flat tabular-nums">🏍️ Night bikes cruising…</span>
           </div>
-          <div class="overflow-x-auto"><svg id="${containerId}_svg" viewBox="0 0 820 236" class="w-full h-auto" style="min-width:500px"></svg></div>
+          <div class="overflow-x-auto"><svg id="${containerId}_svg" viewBox="0 0 820 248" class="w-full h-auto" style="min-width:500px"></svg></div>
           <div class="flex flex-wrap justify-center gap-4 text-xs text-slate-400">
             <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-400 mr-1"></span>Increasing: <strong class="text-emerald-300">2–3 bikes climbing ↗</strong></span>
             <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-400 mr-1"></span>Decreasing: <strong class="text-rose-300">1 bike descending ↘</strong></span>
@@ -411,7 +412,7 @@
       el('feMergeNode', { in: 'blur' }, merge);
       el('feMergeNode', { in: 'SourceGraphic' }, merge);
 
-      const W=820, H=236, pL=56, pR=48, pT=34, pB=46, iw=W-pL-pR, ih=H-pT-pB;
+      const W=820, H=248, pL=56, pR=48, pT=44, pB=46, iw=W-pL-pR, ih=H-pT-pB;
       const ords = points.map(p=>p.orders), minO = Math.min(...ords), maxO = Math.max(...ords), span=(maxO-minO)||1;
       const yMin = Math.max(0, minO - span*0.45), yMax = maxO + span*0.45;
       const xAt = i => pL + (i/(points.length-1))*iw;
@@ -456,7 +457,7 @@
 
       coords.forEach(c => {
         el('circle', {cx:c.x,cy:c.y,r:4.8,fill:'#fbbf24',stroke:'#050816','stroke-width':2});
-        el('text', {x:c.x,y:c.y-12,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#f8fafc'}).textContent = Math.round(c.orders).toLocaleString('en-IN');
+        el('text', {x:c.x,y:c.y-24,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#f8fafc'}).textContent = Math.round(c.orders).toLocaleString('en-IN');
       });
 
       const heroLayer = el('g', {});
